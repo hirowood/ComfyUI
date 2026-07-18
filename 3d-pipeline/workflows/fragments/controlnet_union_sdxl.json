@@ -1,0 +1,28 @@
+{
+  "_comment": "ControlNet Union SDXL 挿入部。入力: node4=制御画像 (LoadImage or 前処理出力に差し替え), 2/3=CLIPTextEncode, 1のout2=VAE。出力: 7のout0/out1 を KSampler.positive/negative へ。type combo: 'depth' | 'canny/lineart/anime_lineart/mlsd' 等。検証 2026-07-17",
+  "4": {
+    "class_type": "LoadImage",
+    "inputs": { "image": "blender/shot01/depth_0001.png" }
+  },
+  "5": {
+    "class_type": "ControlNetLoader",
+    "inputs": { "control_net_name": "controlnet-union-sdxl-promax.safetensors" }
+  },
+  "6": {
+    "class_type": "SetUnionControlNetType",
+    "inputs": { "control_net": ["5", 0], "type": "depth" }
+  },
+  "7": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": ["2", 0],
+      "negative": ["3", 0],
+      "control_net": ["6", 0],
+      "image": ["4", 0],
+      "vae": ["1", 2],
+      "strength": 0.8,
+      "start_percent": 0.0,
+      "end_percent": 1.0
+    }
+  }
+}

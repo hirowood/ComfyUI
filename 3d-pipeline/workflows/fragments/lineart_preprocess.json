@@ -1,0 +1,11 @@
+{
+  "_comment": "写真/beautyパス→lineart前処理。入力: node4=LoadImage。出力: 5のout0 を ControlNet断片の image へ (SetUnionControlNetType.type='canny/lineart/anime_lineart/mlsd', strength 0.9)。検証 2026-07-17",
+  "4": {
+    "class_type": "LoadImage",
+    "inputs": { "image": "blender/shot01/beauty_0001.png" }
+  },
+  "5": {
+    "class_type": "AnimeLineArtPreprocessor",
+    "inputs": { "image": ["4", 0], "resolution": 1024 }
+  }
+}
